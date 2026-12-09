@@ -18,8 +18,11 @@ class GraphColoring(OptimizationProblem[Coloring], GeneticProblem[Coloring]):
         self.k = k
 
     def conflicts(self, c: Coloring) -> int:
-        # TODO:
-        raise NotImplementedError("conflicts")   # remove this line when you are done
+        conflict_count = 0
+        for u, v in self.edges:
+            if c[u] == c[v]:
+                conflict_count += 1
+        return conflict_count
 
     def cost(self, c: Coloring) -> float:
         return self.conflicts(c)
@@ -28,21 +31,31 @@ class GraphColoring(OptimizationProblem[Coloring], GeneticProblem[Coloring]):
         return len(self.edges) - self.conflicts(c)
 
     def random_state(self) -> Coloring:
-        # TODO:
-        raise NotImplementedError("random_state")   # remove this line when you are done
+        return [random.randrange(self.k) for _ in range(self.n)]
 
     def neighbors(self, c: Coloring) -> list[Coloring]:
-        # TODO: give one node another color: n * (k - 1) neighbors.
-        raise NotImplementedError("neighbors")   # remove this line when you are done
+        # give one node another color: n * (k - 1) neighbors.
+        coloring_neighbors = []
+        for node in range(self.n):
+            for color in range(self.k):
+                if color != c[node]:
+                    neighbor = c.copy()
+                    neighbor[node] = color
+                    coloring_neighbors.append(neighbor)
+        return coloring_neighbors
 
     def random_individual(self) -> Coloring:
         return self.random_state()
 
     def crossover(self, parent1: Coloring, parent2: Coloring) -> Coloring:
-        # TODO: uniform crossover: each node takes its color from either parent,
-        #       at random.
-        raise NotImplementedError("crossover")   # remove this line when you are done
+        # uniform crossover: each node takes its color from either parent,
+        # at random.
+        return [random.choice([color1, color2]) for color1, color2 in zip(parent1, parent2)]
 
     def mutate(self, c: Coloring) -> Coloring:
-        # TODO: give one random node a random color.
-        raise NotImplementedError("mutate")   # remove this line when you are done
+        # give one random node a random color.
+        random_node = random.randrange(self.n)
+        new_color = random.randrange(self.k)
+        new_coloring = c.copy()
+        new_coloring[random_node] = new_color
+        return new_coloring

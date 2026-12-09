@@ -25,28 +25,40 @@ class Knapsack(OptimizationProblem[Selection], GeneticProblem[Selection]):
     def fitness(self, s: Selection) -> float:
         """The total value if the items fit; if they do not, minus the excess weight, so that
         any candidate that fits beats any candidate that does not."""
-        # TODO:
-        raise NotImplementedError("fitness")   # remove this line when you are done
+        w = self.total_weight(s)
+        if w <= self.capacity:
+            return self.total_value(s)
+        else:
+            return self.capacity - w   # negative
 
     def cost(self, s: Selection) -> float:
-        # TODO:
-        raise NotImplementedError("cost")   # remove this line when you are done
+        return -self.fitness(s)
 
     def random_state(self) -> Selection:
-        # TODO: each item taken with probability 1/2.
-        raise NotImplementedError("random_state")   # remove this line when you are done
+        # each item taken with probability 1/2.
+        selected = [random.choice([0, 1]) for _ in self.weights]
+        return selected
 
     def neighbors(self, s: Selection) -> list[Selection]:
-        # TODO: take or leave one item more: one neighbor per item.
-        raise NotImplementedError("neighbors")   # remove this line when you are done
+        # take or leave one item more: one neighbor per item.
+        neighbors = []
+        for i in range(len(s)):
+            neighbor = s.copy()
+            neighbor[i] = 1 - neighbor[i]  # flip the selection of item i
+            neighbors.append(neighbor)
+        return neighbors
 
     def random_individual(self) -> Selection:
         return self.random_state()
 
     def crossover(self, parent1: Selection, parent2: Selection) -> Selection:
-        # TODO: one-point crossover.
-        raise NotImplementedError("crossover")   # remove this line when you are done
+        # one-point crossover.
+        cut = random.randrange(1, len(parent1))
+        return parent1[:cut] + parent2[cut:]
 
     def mutate(self, s: Selection) -> Selection:
-        # TODO: take or leave one random item.
-        raise NotImplementedError("mutate")   # remove this line when you are done
+        # take or leave one random item.
+        element_to_mutate = random.randrange(len(s))
+        new_s = s.copy()
+        new_s[element_to_mutate] = 1 - new_s[element_to_mutate]
+        return new_s

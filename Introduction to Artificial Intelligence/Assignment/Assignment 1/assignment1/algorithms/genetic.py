@@ -23,9 +23,11 @@ def roulette_selection(population: list[T], scores: list[float]) -> T:
 def rank_selection(population: list[T], scores: list[float]) -> T:
     """Rank selection: rank the individuals from the worst (rank 1) to the best (rank N), and
     choose one with probability proportional to its rank. Works with any scores, including
-    negative ones."""
-    # TODO:
-    raise NotImplementedError("rank_selection")   # remove this line when you are done
+    negative ones."""   
+    population_with_scores = list(zip(population, scores))
+    population_with_scores.sort(key=lambda x: x[1])
+    population = [individual for individual, score in population_with_scores]
+    return random.choices(population, weights=range(1, len(population) + 1))[0]
 
 
 def evolve(problem: GeneticProblem[T], population_size: int, generations: int,
@@ -35,6 +37,27 @@ def evolve(problem: GeneticProblem[T], population_size: int, generations: int,
     crossover of two selected parents, mutated with probability mutation_rate. Returns the
     best individual of the last generation, and the best fitness of each generation (from the
     initial population to the last one: generations + 1 values)."""
-    # TODO: use only the four methods of GeneticProblem, so that the same evolve
-    #       works for every problem.
-    raise NotImplementedError("evolve")   # remove this line when you are done
+    # use only the four methods of GeneticProblem, so that the same evolve
+    # works for every problem.
+    population = [problem.random_individual() for _ in range(population_size)]
+    best_fitness = []
+    for _ in range(generations):
+        scores = [problem.fitness(individual) for individual in population]
+        population_with_scores = list(zip(population, scores))
+        population_with_scores.sort(key=lambda x: x[1], reverse=True)
+        elites = [individual for individual, score in population_with_scores][:elite]
+        best_fitness.append(population_with_scores[0][1])
+        next_gen_population = elites
+        while len(next_gen_population) < population_size:
+            parent1 = select(population, scores)
+            parent2 = select(population, scores)
+            children = problem.crossover(parent1, parent2)
+            if random.random() < mutation_rate:
+                children = problem.mutate(children)
+            next_gen_population.append(children)
+        population = next_gen_population
+    scores = [problem.fitness(individual) for individual in population]
+    population_with_scores = list(zip(population, scores))
+    population_with_scores.sort(key=lambda x: x[1], reverse=True)
+    best_fitness.append(population_with_scores[0][1])
+    return population_with_scores[0][0], best_fitness

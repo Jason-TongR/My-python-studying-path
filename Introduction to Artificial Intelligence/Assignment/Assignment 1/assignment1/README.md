@@ -112,6 +112,10 @@ both problems.
 
 ## Part D: logic programming (10 points)
 
+A stack of n pancakes of sizes 1 to n must be sorted, with the smallest on top, using a
+spatula: a flip of k pancakes (2 ≤ k ≤ n) reverses the order of the top k. A state is the
+stack from the top down; the sorted stack is (1, 2, …, n).
+
 In `prolog/pancakes.pl`, write `flip/3` (with `append/3` and `reverse/2`), `move/3`,
 `solve/2` (depth-first), `solve_id/2` (iterative deepening) and `gaps/2` (the gap heuristic).
 `swipl check.pl` checks them.
