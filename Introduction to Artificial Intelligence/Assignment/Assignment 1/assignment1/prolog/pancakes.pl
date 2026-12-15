@@ -31,7 +31,7 @@ solve(Stack, [Move|Moves]) :- move(Stack, Move, NStack), solve(NStack, Moves).
 solve_id(Stack, Moves) :- from(0, N), solve_N(N, Stack, Moves).
 
 % Auxiliaries
-% from(+N, -X).
+% from(+N, -X).h
 from(N, N).
 from(N, X) :- N1 is N + 1, from(N1, X).
 
