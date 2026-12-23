@@ -1,0 +1,3612 @@
+{
+  "commit": "054fae2c7283ef7967f19293026eabc0f2e1bfd7",
+  "source_sha256": {
+    "huffman/frequencies.py": "ace58f9a8e5aba810dcd59426df1931d8bbf9afde3db7495656c323b6bfcefae",
+    "huffman/header.py": "3b8cda5ee042265e200721bb9ad3244fd2185e9d94b0cee017bdb024f4a9abf5",
+    "huffman/trees.py": "34d3371460f1749929890bae83462adcf80b8a31bdc6dc3b5564ae74d8919dce",
+    "huffman/__init__.py": "392339da6f04460708937cdcbca97e2347f916f63747ef87cea7dfeb4f8d8e15",
+    "huffman/codec.py": "6cdb017a12f7b770059fe138550091b6f338960257b8ba712f7726adc082085e",
+    "huffman/codes.py": "18ee65bc925198f92733eaad2e7cde88c0c6ca218e91eb7e29a1da17dae4b56f",
+    "huffman/builder.py": "177afadef4e750fd58cbf0189bf83fcc7c26fdf28212d9000d3ff8a815358d13",
+    "table.py": "bfa60b6caf075eab6235b09af0ab897f6a7dc063b16c600c3baef821b80a9e17",
+    "compress.py": "ac33c5db8ea216a219e6eed8d3f560872d8504650eb6dca8b45a657714783d43",
+    "decompress.py": "c327acc63de25b2a3892c8d44f184b40abb0151800027e7facaed8dabedda856",
+    "tests.py": "9d9996079028310aa6f54e28eae8050582ccdf4acd0e6719e391f19beb625f0f",
+    "README.md": "6939df864cee2425886e9dc10fb2cb1bceca90c9bc8170f7418f634c9c53d905"
+  },
+  "trace1": {
+    "text": "a! a?a a",
+    "steps": [
+      {
+        "text": "'a! a?a a'",
+        "dictionary": "{'a': 1}",
+        "character": "'a'"
+      },
+      {
+        "text": "'a! a?a a'",
+        "dictionary": "{'a': 1, '!': 1}",
+        "character": "'!'"
+      },
+      {
+        "text": "'a! a?a a'",
+        "dictionary": "{'a': 1, '!': 1, ' ': 1}",
+        "character": "' '"
+      },
+      {
+        "text": "'a! a?a a'",
+        "dictionary": "{'a': 2, '!': 1, ' ': 1}",
+        "character": "'a'"
+      },
+      {
+        "text": "'a! a?a a'",
+        "dictionary": "{'a': 2, '!': 1, ' ': 1, '?': 1}",
+        "character": "'?'"
+      },
+      {
+        "text": "'a! a?a a'",
+        "dictionary": "{'a': 3, '!': 1, ' ': 1, '?': 1}",
+        "character": "'a'"
+      },
+      {
+        "text": "'a! a?a a'",
+        "dictionary": "{'a': 3, '!': 1, ' ': 2, '?': 1}",
+        "character": "' '"
+      },
+      {
+        "text": "'a! a?a a'",
+        "dictionary": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+        "character": "'a'"
+      }
+    ],
+    "result": "{'a': 4, '!': 1, ' ': 2, '?': 1}"
+  },
+  "trace2": {
+    "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+    "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+    "initial": "[(45, 0, 'a'), (13, 1, 'b'), (12, 2, 'c'), (16, 3, 'd'), (9, 4, 'e'), (5, 5, 'f')]",
+    "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+    "initial_order": "6",
+    "iterations": [
+      {
+        "first": "(5, 5, 'f')",
+        "second": "(9, 4, 'e')",
+        "sorted_waiting": "[(5, 5, 'f'), (9, 4, 'e'), (12, 2, 'c'), (13, 1, 'b'), (16, 3, 'd'), (45, 0, 'a')]",
+        "new_weight": "14",
+        "new_tree": "('f', 'e')",
+        "waiting": "[(12, 2, 'c'), (13, 1, 'b'), (16, 3, 'd'), (45, 0, 'a'), (14, 6, ('f', 'e'))]",
+        "order": "7"
+      },
+      {
+        "first": "(12, 2, 'c')",
+        "second": "(13, 1, 'b')",
+        "sorted_waiting": "[(12, 2, 'c'), (13, 1, 'b'), (14, 6, ('f', 'e')), (16, 3, 'd'), (45, 0, 'a')]",
+        "new_weight": "25",
+        "new_tree": "('c', 'b')",
+        "waiting": "[(14, 6, ('f', 'e')), (16, 3, 'd'), (45, 0, 'a'), (25, 7, ('c', 'b'))]",
+        "order": "8"
+      },
+      {
+        "first": "(14, 6, ('f', 'e'))",
+        "second": "(16, 3, 'd')",
+        "sorted_waiting": "[(14, 6, ('f', 'e')), (16, 3, 'd'), (25, 7, ('c', 'b')), (45, 0, 'a')]",
+        "new_weight": "30",
+        "new_tree": "(('f', 'e'), 'd')",
+        "waiting": "[(25, 7, ('c', 'b')), (45, 0, 'a'), (30, 8, (('f', 'e'), 'd'))]",
+        "order": "9"
+      },
+      {
+        "first": "(25, 7, ('c', 'b'))",
+        "second": "(30, 8, (('f', 'e'), 'd'))",
+        "sorted_waiting": "[(25, 7, ('c', 'b')), (30, 8, (('f', 'e'), 'd')), (45, 0, 'a')]",
+        "new_weight": "55",
+        "new_tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+        "waiting": "[(45, 0, 'a'), (55, 9, (('c', 'b'), (('f', 'e'), 'd')))]",
+        "order": "10"
+      },
+      {
+        "first": "(45, 0, 'a')",
+        "second": "(55, 9, (('c', 'b'), (('f', 'e'), 'd')))",
+        "sorted_waiting": "[(45, 0, 'a'), (55, 9, (('c', 'b'), (('f', 'e'), 'd')))]",
+        "new_weight": "100",
+        "new_tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+        "waiting": "[(100, 10, ('a', (('c', 'b'), (('f', 'e'), 'd'))))]",
+        "order": "11"
+      }
+    ],
+    "events": [
+      {
+        "id": 1,
+        "function": "build",
+        "event": "call",
+        "line": 6,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 26,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 27,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 29,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 30,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[]"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 32,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[]",
+          "order": "0"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 33,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[]",
+          "order": "0",
+          "char": "'a'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 34,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a')]",
+          "order": "0",
+          "char": "'a'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 32,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a')]",
+          "order": "1",
+          "char": "'a'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 33,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a')]",
+          "order": "1",
+          "char": "'b'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 34,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a'), (13, 1, 'b')]",
+          "order": "1",
+          "char": "'b'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 32,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a'), (13, 1, 'b')]",
+          "order": "2",
+          "char": "'b'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 33,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a'), (13, 1, 'b')]",
+          "order": "2",
+          "char": "'c'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 34,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a'), (13, 1, 'b'), (12, 2, 'c')]",
+          "order": "2",
+          "char": "'c'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 32,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a'), (13, 1, 'b'), (12, 2, 'c')]",
+          "order": "3",
+          "char": "'c'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 33,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a'), (13, 1, 'b'), (12, 2, 'c')]",
+          "order": "3",
+          "char": "'d'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 34,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a'), (13, 1, 'b'), (12, 2, 'c'), (16, 3, 'd')]",
+          "order": "3",
+          "char": "'d'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 32,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a'), (13, 1, 'b'), (12, 2, 'c'), (16, 3, 'd')]",
+          "order": "4",
+          "char": "'d'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 33,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a'), (13, 1, 'b'), (12, 2, 'c'), (16, 3, 'd')]",
+          "order": "4",
+          "char": "'e'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 34,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a'), (13, 1, 'b'), (12, 2, 'c'), (16, 3, 'd'), (9, 4, 'e')]",
+          "order": "4",
+          "char": "'e'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 32,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a'), (13, 1, 'b'), (12, 2, 'c'), (16, 3, 'd'), (9, 4, 'e')]",
+          "order": "5",
+          "char": "'e'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 33,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a'), (13, 1, 'b'), (12, 2, 'c'), (16, 3, 'd'), (9, 4, 'e')]",
+          "order": "5",
+          "char": "'f'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 34,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a'), (13, 1, 'b'), (12, 2, 'c'), (16, 3, 'd'), (9, 4, 'e'), (5, 5, 'f')]",
+          "order": "5",
+          "char": "'f'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 32,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a'), (13, 1, 'b'), (12, 2, 'c'), (16, 3, 'd'), (9, 4, 'e'), (5, 5, 'f')]",
+          "order": "6",
+          "char": "'f'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 36,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a'), (13, 1, 'b'), (12, 2, 'c'), (16, 3, 'd'), (9, 4, 'e'), (5, 5, 'f')]",
+          "order": "6",
+          "char": "'f'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 37,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a'), (13, 1, 'b'), (12, 2, 'c'), (16, 3, 'd'), (9, 4, 'e'), (5, 5, 'f')]",
+          "order": "6",
+          "char": "'f'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 39,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(5, 5, 'f'), (9, 4, 'e'), (12, 2, 'c'), (13, 1, 'b'), (16, 3, 'd'), (45, 0, 'a')]",
+          "order": "6",
+          "char": "'f'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 40,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(9, 4, 'e'), (12, 2, 'c'), (13, 1, 'b'), (16, 3, 'd'), (45, 0, 'a')]",
+          "order": "6",
+          "char": "'f'",
+          "left_weight": "5",
+          "_": "5",
+          "left_tree": "'f'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 42,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(12, 2, 'c'), (13, 1, 'b'), (16, 3, 'd'), (45, 0, 'a')]",
+          "order": "6",
+          "char": "'f'",
+          "left_weight": "5",
+          "_": "4",
+          "left_tree": "'f'",
+          "right_weight": "9",
+          "right_tree": "'e'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 43,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(12, 2, 'c'), (13, 1, 'b'), (16, 3, 'd'), (45, 0, 'a')]",
+          "order": "6",
+          "char": "'f'",
+          "left_weight": "5",
+          "_": "4",
+          "left_tree": "'f'",
+          "right_weight": "9",
+          "right_tree": "'e'",
+          "new_weight": "14"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 44,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(12, 2, 'c'), (13, 1, 'b'), (16, 3, 'd'), (45, 0, 'a')]",
+          "order": "6",
+          "char": "'f'",
+          "left_weight": "5",
+          "_": "4",
+          "left_tree": "'f'",
+          "right_weight": "9",
+          "right_tree": "'e'",
+          "new_weight": "14",
+          "new_tree": "('f', 'e')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 45,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(12, 2, 'c'), (13, 1, 'b'), (16, 3, 'd'), (45, 0, 'a'), (14, 6, ('f', 'e'))]",
+          "order": "6",
+          "char": "'f'",
+          "left_weight": "5",
+          "_": "4",
+          "left_tree": "'f'",
+          "right_weight": "9",
+          "right_tree": "'e'",
+          "new_weight": "14",
+          "new_tree": "('f', 'e')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 36,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(12, 2, 'c'), (13, 1, 'b'), (16, 3, 'd'), (45, 0, 'a'), (14, 6, ('f', 'e'))]",
+          "order": "7",
+          "char": "'f'",
+          "left_weight": "5",
+          "_": "4",
+          "left_tree": "'f'",
+          "right_weight": "9",
+          "right_tree": "'e'",
+          "new_weight": "14",
+          "new_tree": "('f', 'e')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 37,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(12, 2, 'c'), (13, 1, 'b'), (16, 3, 'd'), (45, 0, 'a'), (14, 6, ('f', 'e'))]",
+          "order": "7",
+          "char": "'f'",
+          "left_weight": "5",
+          "_": "4",
+          "left_tree": "'f'",
+          "right_weight": "9",
+          "right_tree": "'e'",
+          "new_weight": "14",
+          "new_tree": "('f', 'e')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 39,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(12, 2, 'c'), (13, 1, 'b'), (14, 6, ('f', 'e')), (16, 3, 'd'), (45, 0, 'a')]",
+          "order": "7",
+          "char": "'f'",
+          "left_weight": "5",
+          "_": "4",
+          "left_tree": "'f'",
+          "right_weight": "9",
+          "right_tree": "'e'",
+          "new_weight": "14",
+          "new_tree": "('f', 'e')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 40,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(13, 1, 'b'), (14, 6, ('f', 'e')), (16, 3, 'd'), (45, 0, 'a')]",
+          "order": "7",
+          "char": "'f'",
+          "left_weight": "12",
+          "_": "2",
+          "left_tree": "'c'",
+          "right_weight": "9",
+          "right_tree": "'e'",
+          "new_weight": "14",
+          "new_tree": "('f', 'e')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 42,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(14, 6, ('f', 'e')), (16, 3, 'd'), (45, 0, 'a')]",
+          "order": "7",
+          "char": "'f'",
+          "left_weight": "12",
+          "_": "1",
+          "left_tree": "'c'",
+          "right_weight": "13",
+          "right_tree": "'b'",
+          "new_weight": "14",
+          "new_tree": "('f', 'e')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 43,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(14, 6, ('f', 'e')), (16, 3, 'd'), (45, 0, 'a')]",
+          "order": "7",
+          "char": "'f'",
+          "left_weight": "12",
+          "_": "1",
+          "left_tree": "'c'",
+          "right_weight": "13",
+          "right_tree": "'b'",
+          "new_weight": "25",
+          "new_tree": "('f', 'e')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 44,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(14, 6, ('f', 'e')), (16, 3, 'd'), (45, 0, 'a')]",
+          "order": "7",
+          "char": "'f'",
+          "left_weight": "12",
+          "_": "1",
+          "left_tree": "'c'",
+          "right_weight": "13",
+          "right_tree": "'b'",
+          "new_weight": "25",
+          "new_tree": "('c', 'b')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 45,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(14, 6, ('f', 'e')), (16, 3, 'd'), (45, 0, 'a'), (25, 7, ('c', 'b'))]",
+          "order": "7",
+          "char": "'f'",
+          "left_weight": "12",
+          "_": "1",
+          "left_tree": "'c'",
+          "right_weight": "13",
+          "right_tree": "'b'",
+          "new_weight": "25",
+          "new_tree": "('c', 'b')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 36,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(14, 6, ('f', 'e')), (16, 3, 'd'), (45, 0, 'a'), (25, 7, ('c', 'b'))]",
+          "order": "8",
+          "char": "'f'",
+          "left_weight": "12",
+          "_": "1",
+          "left_tree": "'c'",
+          "right_weight": "13",
+          "right_tree": "'b'",
+          "new_weight": "25",
+          "new_tree": "('c', 'b')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 37,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(14, 6, ('f', 'e')), (16, 3, 'd'), (45, 0, 'a'), (25, 7, ('c', 'b'))]",
+          "order": "8",
+          "char": "'f'",
+          "left_weight": "12",
+          "_": "1",
+          "left_tree": "'c'",
+          "right_weight": "13",
+          "right_tree": "'b'",
+          "new_weight": "25",
+          "new_tree": "('c', 'b')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 39,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(14, 6, ('f', 'e')), (16, 3, 'd'), (25, 7, ('c', 'b')), (45, 0, 'a')]",
+          "order": "8",
+          "char": "'f'",
+          "left_weight": "12",
+          "_": "1",
+          "left_tree": "'c'",
+          "right_weight": "13",
+          "right_tree": "'b'",
+          "new_weight": "25",
+          "new_tree": "('c', 'b')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 40,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(16, 3, 'd'), (25, 7, ('c', 'b')), (45, 0, 'a')]",
+          "order": "8",
+          "char": "'f'",
+          "left_weight": "14",
+          "_": "6",
+          "left_tree": "('f', 'e')",
+          "right_weight": "13",
+          "right_tree": "'b'",
+          "new_weight": "25",
+          "new_tree": "('c', 'b')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 42,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(25, 7, ('c', 'b')), (45, 0, 'a')]",
+          "order": "8",
+          "char": "'f'",
+          "left_weight": "14",
+          "_": "3",
+          "left_tree": "('f', 'e')",
+          "right_weight": "16",
+          "right_tree": "'d'",
+          "new_weight": "25",
+          "new_tree": "('c', 'b')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 43,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(25, 7, ('c', 'b')), (45, 0, 'a')]",
+          "order": "8",
+          "char": "'f'",
+          "left_weight": "14",
+          "_": "3",
+          "left_tree": "('f', 'e')",
+          "right_weight": "16",
+          "right_tree": "'d'",
+          "new_weight": "30",
+          "new_tree": "('c', 'b')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 44,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(25, 7, ('c', 'b')), (45, 0, 'a')]",
+          "order": "8",
+          "char": "'f'",
+          "left_weight": "14",
+          "_": "3",
+          "left_tree": "('f', 'e')",
+          "right_weight": "16",
+          "right_tree": "'d'",
+          "new_weight": "30",
+          "new_tree": "(('f', 'e'), 'd')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 45,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(25, 7, ('c', 'b')), (45, 0, 'a'), (30, 8, (('f', 'e'), 'd'))]",
+          "order": "8",
+          "char": "'f'",
+          "left_weight": "14",
+          "_": "3",
+          "left_tree": "('f', 'e')",
+          "right_weight": "16",
+          "right_tree": "'d'",
+          "new_weight": "30",
+          "new_tree": "(('f', 'e'), 'd')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 36,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(25, 7, ('c', 'b')), (45, 0, 'a'), (30, 8, (('f', 'e'), 'd'))]",
+          "order": "9",
+          "char": "'f'",
+          "left_weight": "14",
+          "_": "3",
+          "left_tree": "('f', 'e')",
+          "right_weight": "16",
+          "right_tree": "'d'",
+          "new_weight": "30",
+          "new_tree": "(('f', 'e'), 'd')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 37,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(25, 7, ('c', 'b')), (45, 0, 'a'), (30, 8, (('f', 'e'), 'd'))]",
+          "order": "9",
+          "char": "'f'",
+          "left_weight": "14",
+          "_": "3",
+          "left_tree": "('f', 'e')",
+          "right_weight": "16",
+          "right_tree": "'d'",
+          "new_weight": "30",
+          "new_tree": "(('f', 'e'), 'd')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 39,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(25, 7, ('c', 'b')), (30, 8, (('f', 'e'), 'd')), (45, 0, 'a')]",
+          "order": "9",
+          "char": "'f'",
+          "left_weight": "14",
+          "_": "3",
+          "left_tree": "('f', 'e')",
+          "right_weight": "16",
+          "right_tree": "'d'",
+          "new_weight": "30",
+          "new_tree": "(('f', 'e'), 'd')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 40,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(30, 8, (('f', 'e'), 'd')), (45, 0, 'a')]",
+          "order": "9",
+          "char": "'f'",
+          "left_weight": "25",
+          "_": "7",
+          "left_tree": "('c', 'b')",
+          "right_weight": "16",
+          "right_tree": "'d'",
+          "new_weight": "30",
+          "new_tree": "(('f', 'e'), 'd')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 42,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a')]",
+          "order": "9",
+          "char": "'f'",
+          "left_weight": "25",
+          "_": "8",
+          "left_tree": "('c', 'b')",
+          "right_weight": "30",
+          "right_tree": "(('f', 'e'), 'd')",
+          "new_weight": "30",
+          "new_tree": "(('f', 'e'), 'd')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 43,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a')]",
+          "order": "9",
+          "char": "'f'",
+          "left_weight": "25",
+          "_": "8",
+          "left_tree": "('c', 'b')",
+          "right_weight": "30",
+          "right_tree": "(('f', 'e'), 'd')",
+          "new_weight": "55",
+          "new_tree": "(('f', 'e'), 'd')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 44,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a')]",
+          "order": "9",
+          "char": "'f'",
+          "left_weight": "25",
+          "_": "8",
+          "left_tree": "('c', 'b')",
+          "right_weight": "30",
+          "right_tree": "(('f', 'e'), 'd')",
+          "new_weight": "55",
+          "new_tree": "(('c', 'b'), (('f', 'e'), 'd'))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 45,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a'), (55, 9, (('c', 'b'), (('f', 'e'), 'd')))]",
+          "order": "9",
+          "char": "'f'",
+          "left_weight": "25",
+          "_": "8",
+          "left_tree": "('c', 'b')",
+          "right_weight": "30",
+          "right_tree": "(('f', 'e'), 'd')",
+          "new_weight": "55",
+          "new_tree": "(('c', 'b'), (('f', 'e'), 'd'))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 36,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a'), (55, 9, (('c', 'b'), (('f', 'e'), 'd')))]",
+          "order": "10",
+          "char": "'f'",
+          "left_weight": "25",
+          "_": "8",
+          "left_tree": "('c', 'b')",
+          "right_weight": "30",
+          "right_tree": "(('f', 'e'), 'd')",
+          "new_weight": "55",
+          "new_tree": "(('c', 'b'), (('f', 'e'), 'd'))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 37,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a'), (55, 9, (('c', 'b'), (('f', 'e'), 'd')))]",
+          "order": "10",
+          "char": "'f'",
+          "left_weight": "25",
+          "_": "8",
+          "left_tree": "('c', 'b')",
+          "right_weight": "30",
+          "right_tree": "(('f', 'e'), 'd')",
+          "new_weight": "55",
+          "new_tree": "(('c', 'b'), (('f', 'e'), 'd'))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 39,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(45, 0, 'a'), (55, 9, (('c', 'b'), (('f', 'e'), 'd')))]",
+          "order": "10",
+          "char": "'f'",
+          "left_weight": "25",
+          "_": "8",
+          "left_tree": "('c', 'b')",
+          "right_weight": "30",
+          "right_tree": "(('f', 'e'), 'd')",
+          "new_weight": "55",
+          "new_tree": "(('c', 'b'), (('f', 'e'), 'd'))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 40,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(55, 9, (('c', 'b'), (('f', 'e'), 'd')))]",
+          "order": "10",
+          "char": "'f'",
+          "left_weight": "45",
+          "_": "0",
+          "left_tree": "'a'",
+          "right_weight": "30",
+          "right_tree": "(('f', 'e'), 'd')",
+          "new_weight": "55",
+          "new_tree": "(('c', 'b'), (('f', 'e'), 'd'))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 42,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[]",
+          "order": "10",
+          "char": "'f'",
+          "left_weight": "45",
+          "_": "9",
+          "left_tree": "'a'",
+          "right_weight": "55",
+          "right_tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+          "new_weight": "55",
+          "new_tree": "(('c', 'b'), (('f', 'e'), 'd'))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 43,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[]",
+          "order": "10",
+          "char": "'f'",
+          "left_weight": "45",
+          "_": "9",
+          "left_tree": "'a'",
+          "right_weight": "55",
+          "right_tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+          "new_weight": "100",
+          "new_tree": "(('c', 'b'), (('f', 'e'), 'd'))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 44,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[]",
+          "order": "10",
+          "char": "'f'",
+          "left_weight": "45",
+          "_": "9",
+          "left_tree": "'a'",
+          "right_weight": "55",
+          "right_tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+          "new_weight": "100",
+          "new_tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 45,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(100, 10, ('a', (('c', 'b'), (('f', 'e'), 'd'))))]",
+          "order": "10",
+          "char": "'f'",
+          "left_weight": "45",
+          "_": "9",
+          "left_tree": "'a'",
+          "right_weight": "55",
+          "right_tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+          "new_weight": "100",
+          "new_tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 36,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(100, 10, ('a', (('c', 'b'), (('f', 'e'), 'd'))))]",
+          "order": "11",
+          "char": "'f'",
+          "left_weight": "45",
+          "_": "9",
+          "left_tree": "'a'",
+          "right_weight": "55",
+          "right_tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+          "new_weight": "100",
+          "new_tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 47,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(100, 10, ('a', (('c', 'b'), (('f', 'e'), 'd'))))]",
+          "order": "11",
+          "char": "'f'",
+          "left_weight": "45",
+          "_": "9",
+          "left_tree": "'a'",
+          "right_weight": "55",
+          "right_tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+          "new_weight": "100",
+          "new_tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "return",
+        "line": 47,
+        "locals": {
+          "freq": "{'a': 45, 'b': 13, 'c': 12, 'd': 16, 'e': 9, 'f': 5}",
+          "chars": "['a', 'b', 'c', 'd', 'e', 'f']",
+          "waiting": "[(100, 10, ('a', (('c', 'b'), (('f', 'e'), 'd'))))]",
+          "order": "11",
+          "char": "'f'",
+          "left_weight": "45",
+          "_": "9",
+          "left_tree": "'a'",
+          "right_weight": "55",
+          "right_tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+          "new_weight": "100",
+          "new_tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))"
+        },
+        "result": "('a', (('c', 'b'), (('f', 'e'), 'd')))"
+      }
+    ]
+  },
+  "trace3": {
+    "text": "a! a?a a",
+    "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+    "tree": "('a', (' ', ('!', '?')))",
+    "initial": "[(2, 0, ' '), (1, 1, '!'), (1, 2, '?'), (4, 3, 'a')]",
+    "chars": "[' ', '!', '?', 'a']",
+    "initial_order": "4",
+    "iterations": [
+      {
+        "first": "(1, 1, '!')",
+        "second": "(1, 2, '?')",
+        "sorted_waiting": "[(1, 1, '!'), (1, 2, '?'), (2, 0, ' '), (4, 3, 'a')]",
+        "new_weight": "2",
+        "new_tree": "('!', '?')",
+        "waiting": "[(2, 0, ' '), (4, 3, 'a'), (2, 4, ('!', '?'))]",
+        "order": "5"
+      },
+      {
+        "first": "(2, 0, ' ')",
+        "second": "(2, 4, ('!', '?'))",
+        "sorted_waiting": "[(2, 0, ' '), (2, 4, ('!', '?')), (4, 3, 'a')]",
+        "new_weight": "4",
+        "new_tree": "(' ', ('!', '?'))",
+        "waiting": "[(4, 3, 'a'), (4, 5, (' ', ('!', '?')))]",
+        "order": "6"
+      },
+      {
+        "first": "(4, 3, 'a')",
+        "second": "(4, 5, (' ', ('!', '?')))",
+        "sorted_waiting": "[(4, 3, 'a'), (4, 5, (' ', ('!', '?')))]",
+        "new_weight": "8",
+        "new_tree": "('a', (' ', ('!', '?')))",
+        "waiting": "[(8, 6, ('a', (' ', ('!', '?'))))]",
+        "order": "7"
+      }
+    ],
+    "events": [
+      {
+        "id": 1,
+        "function": "build",
+        "event": "call",
+        "line": 6,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 26,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 27,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "['a', '!', ' ', '?']"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 29,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 30,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[]"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 32,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[]",
+          "order": "0"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 33,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[]",
+          "order": "0",
+          "char": "' '"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 34,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(2, 0, ' ')]",
+          "order": "0",
+          "char": "' '"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 32,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(2, 0, ' ')]",
+          "order": "1",
+          "char": "' '"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 33,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(2, 0, ' ')]",
+          "order": "1",
+          "char": "'!'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 34,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(2, 0, ' '), (1, 1, '!')]",
+          "order": "1",
+          "char": "'!'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 32,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(2, 0, ' '), (1, 1, '!')]",
+          "order": "2",
+          "char": "'!'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 33,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(2, 0, ' '), (1, 1, '!')]",
+          "order": "2",
+          "char": "'?'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 34,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(2, 0, ' '), (1, 1, '!'), (1, 2, '?')]",
+          "order": "2",
+          "char": "'?'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 32,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(2, 0, ' '), (1, 1, '!'), (1, 2, '?')]",
+          "order": "3",
+          "char": "'?'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 33,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(2, 0, ' '), (1, 1, '!'), (1, 2, '?')]",
+          "order": "3",
+          "char": "'a'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 34,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(2, 0, ' '), (1, 1, '!'), (1, 2, '?'), (4, 3, 'a')]",
+          "order": "3",
+          "char": "'a'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 32,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(2, 0, ' '), (1, 1, '!'), (1, 2, '?'), (4, 3, 'a')]",
+          "order": "4",
+          "char": "'a'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 36,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(2, 0, ' '), (1, 1, '!'), (1, 2, '?'), (4, 3, 'a')]",
+          "order": "4",
+          "char": "'a'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 37,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(2, 0, ' '), (1, 1, '!'), (1, 2, '?'), (4, 3, 'a')]",
+          "order": "4",
+          "char": "'a'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 39,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(1, 1, '!'), (1, 2, '?'), (2, 0, ' '), (4, 3, 'a')]",
+          "order": "4",
+          "char": "'a'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 40,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(1, 2, '?'), (2, 0, ' '), (4, 3, 'a')]",
+          "order": "4",
+          "char": "'a'",
+          "left_weight": "1",
+          "_": "1",
+          "left_tree": "'!'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 42,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(2, 0, ' '), (4, 3, 'a')]",
+          "order": "4",
+          "char": "'a'",
+          "left_weight": "1",
+          "_": "2",
+          "left_tree": "'!'",
+          "right_weight": "1",
+          "right_tree": "'?'"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 43,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(2, 0, ' '), (4, 3, 'a')]",
+          "order": "4",
+          "char": "'a'",
+          "left_weight": "1",
+          "_": "2",
+          "left_tree": "'!'",
+          "right_weight": "1",
+          "right_tree": "'?'",
+          "new_weight": "2"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 44,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(2, 0, ' '), (4, 3, 'a')]",
+          "order": "4",
+          "char": "'a'",
+          "left_weight": "1",
+          "_": "2",
+          "left_tree": "'!'",
+          "right_weight": "1",
+          "right_tree": "'?'",
+          "new_weight": "2",
+          "new_tree": "('!', '?')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 45,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(2, 0, ' '), (4, 3, 'a'), (2, 4, ('!', '?'))]",
+          "order": "4",
+          "char": "'a'",
+          "left_weight": "1",
+          "_": "2",
+          "left_tree": "'!'",
+          "right_weight": "1",
+          "right_tree": "'?'",
+          "new_weight": "2",
+          "new_tree": "('!', '?')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 36,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(2, 0, ' '), (4, 3, 'a'), (2, 4, ('!', '?'))]",
+          "order": "5",
+          "char": "'a'",
+          "left_weight": "1",
+          "_": "2",
+          "left_tree": "'!'",
+          "right_weight": "1",
+          "right_tree": "'?'",
+          "new_weight": "2",
+          "new_tree": "('!', '?')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 37,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(2, 0, ' '), (4, 3, 'a'), (2, 4, ('!', '?'))]",
+          "order": "5",
+          "char": "'a'",
+          "left_weight": "1",
+          "_": "2",
+          "left_tree": "'!'",
+          "right_weight": "1",
+          "right_tree": "'?'",
+          "new_weight": "2",
+          "new_tree": "('!', '?')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 39,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(2, 0, ' '), (2, 4, ('!', '?')), (4, 3, 'a')]",
+          "order": "5",
+          "char": "'a'",
+          "left_weight": "1",
+          "_": "2",
+          "left_tree": "'!'",
+          "right_weight": "1",
+          "right_tree": "'?'",
+          "new_weight": "2",
+          "new_tree": "('!', '?')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 40,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(2, 4, ('!', '?')), (4, 3, 'a')]",
+          "order": "5",
+          "char": "'a'",
+          "left_weight": "2",
+          "_": "0",
+          "left_tree": "' '",
+          "right_weight": "1",
+          "right_tree": "'?'",
+          "new_weight": "2",
+          "new_tree": "('!', '?')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 42,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(4, 3, 'a')]",
+          "order": "5",
+          "char": "'a'",
+          "left_weight": "2",
+          "_": "4",
+          "left_tree": "' '",
+          "right_weight": "2",
+          "right_tree": "('!', '?')",
+          "new_weight": "2",
+          "new_tree": "('!', '?')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 43,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(4, 3, 'a')]",
+          "order": "5",
+          "char": "'a'",
+          "left_weight": "2",
+          "_": "4",
+          "left_tree": "' '",
+          "right_weight": "2",
+          "right_tree": "('!', '?')",
+          "new_weight": "4",
+          "new_tree": "('!', '?')"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 44,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(4, 3, 'a')]",
+          "order": "5",
+          "char": "'a'",
+          "left_weight": "2",
+          "_": "4",
+          "left_tree": "' '",
+          "right_weight": "2",
+          "right_tree": "('!', '?')",
+          "new_weight": "4",
+          "new_tree": "(' ', ('!', '?'))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 45,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(4, 3, 'a'), (4, 5, (' ', ('!', '?')))]",
+          "order": "5",
+          "char": "'a'",
+          "left_weight": "2",
+          "_": "4",
+          "left_tree": "' '",
+          "right_weight": "2",
+          "right_tree": "('!', '?')",
+          "new_weight": "4",
+          "new_tree": "(' ', ('!', '?'))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 36,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(4, 3, 'a'), (4, 5, (' ', ('!', '?')))]",
+          "order": "6",
+          "char": "'a'",
+          "left_weight": "2",
+          "_": "4",
+          "left_tree": "' '",
+          "right_weight": "2",
+          "right_tree": "('!', '?')",
+          "new_weight": "4",
+          "new_tree": "(' ', ('!', '?'))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 37,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(4, 3, 'a'), (4, 5, (' ', ('!', '?')))]",
+          "order": "6",
+          "char": "'a'",
+          "left_weight": "2",
+          "_": "4",
+          "left_tree": "' '",
+          "right_weight": "2",
+          "right_tree": "('!', '?')",
+          "new_weight": "4",
+          "new_tree": "(' ', ('!', '?'))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 39,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(4, 3, 'a'), (4, 5, (' ', ('!', '?')))]",
+          "order": "6",
+          "char": "'a'",
+          "left_weight": "2",
+          "_": "4",
+          "left_tree": "' '",
+          "right_weight": "2",
+          "right_tree": "('!', '?')",
+          "new_weight": "4",
+          "new_tree": "(' ', ('!', '?'))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 40,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(4, 5, (' ', ('!', '?')))]",
+          "order": "6",
+          "char": "'a'",
+          "left_weight": "4",
+          "_": "3",
+          "left_tree": "'a'",
+          "right_weight": "2",
+          "right_tree": "('!', '?')",
+          "new_weight": "4",
+          "new_tree": "(' ', ('!', '?'))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 42,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[]",
+          "order": "6",
+          "char": "'a'",
+          "left_weight": "4",
+          "_": "5",
+          "left_tree": "'a'",
+          "right_weight": "4",
+          "right_tree": "(' ', ('!', '?'))",
+          "new_weight": "4",
+          "new_tree": "(' ', ('!', '?'))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 43,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[]",
+          "order": "6",
+          "char": "'a'",
+          "left_weight": "4",
+          "_": "5",
+          "left_tree": "'a'",
+          "right_weight": "4",
+          "right_tree": "(' ', ('!', '?'))",
+          "new_weight": "8",
+          "new_tree": "(' ', ('!', '?'))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 44,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[]",
+          "order": "6",
+          "char": "'a'",
+          "left_weight": "4",
+          "_": "5",
+          "left_tree": "'a'",
+          "right_weight": "4",
+          "right_tree": "(' ', ('!', '?'))",
+          "new_weight": "8",
+          "new_tree": "('a', (' ', ('!', '?')))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 45,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(8, 6, ('a', (' ', ('!', '?'))))]",
+          "order": "6",
+          "char": "'a'",
+          "left_weight": "4",
+          "_": "5",
+          "left_tree": "'a'",
+          "right_weight": "4",
+          "right_tree": "(' ', ('!', '?'))",
+          "new_weight": "8",
+          "new_tree": "('a', (' ', ('!', '?')))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 36,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(8, 6, ('a', (' ', ('!', '?'))))]",
+          "order": "7",
+          "char": "'a'",
+          "left_weight": "4",
+          "_": "5",
+          "left_tree": "'a'",
+          "right_weight": "4",
+          "right_tree": "(' ', ('!', '?'))",
+          "new_weight": "8",
+          "new_tree": "('a', (' ', ('!', '?')))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "line",
+        "line": 47,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(8, 6, ('a', (' ', ('!', '?'))))]",
+          "order": "7",
+          "char": "'a'",
+          "left_weight": "4",
+          "_": "5",
+          "left_tree": "'a'",
+          "right_weight": "4",
+          "right_tree": "(' ', ('!', '?'))",
+          "new_weight": "8",
+          "new_tree": "('a', (' ', ('!', '?')))"
+        },
+        "result": null
+      },
+      {
+        "id": 1,
+        "function": "build",
+        "event": "return",
+        "line": 47,
+        "locals": {
+          "freq": "{'a': 4, '!': 1, ' ': 2, '?': 1}",
+          "chars": "[' ', '!', '?', 'a']",
+          "waiting": "[(8, 6, ('a', (' ', ('!', '?'))))]",
+          "order": "7",
+          "char": "'a'",
+          "left_weight": "4",
+          "_": "5",
+          "left_tree": "'a'",
+          "right_weight": "4",
+          "right_tree": "(' ', ('!', '?'))",
+          "new_weight": "8",
+          "new_tree": "('a', (' ', ('!', '?')))"
+        },
+        "result": "('a', (' ', ('!', '?')))"
+      }
+    ]
+  },
+  "trace4": {
+    "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+    "result": "{'a': '0', 'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+    "calls": [
+      {
+        "arguments": {
+          "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+          "prefix": "''"
+        },
+        "result": "{'a': '0', 'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+        "final_locals": {
+          "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+          "prefix": "''",
+          "left_codes": "{'a': '0'}",
+          "right_codes": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+          "result": "{'a': '0', 'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+          "character": "'d'"
+        },
+        "states": [
+          {
+            "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+            "prefix": "''"
+          },
+          {
+            "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+            "prefix": "''"
+          },
+          {
+            "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+            "prefix": "''",
+            "left_codes": "{'a': '0'}"
+          },
+          {
+            "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+            "prefix": "''",
+            "left_codes": "{'a': '0'}",
+            "right_codes": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}"
+          },
+          {
+            "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+            "prefix": "''",
+            "left_codes": "{'a': '0'}",
+            "right_codes": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{}"
+          },
+          {
+            "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+            "prefix": "''",
+            "left_codes": "{'a': '0'}",
+            "right_codes": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{}",
+            "character": "'a'"
+          },
+          {
+            "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+            "prefix": "''",
+            "left_codes": "{'a': '0'}",
+            "right_codes": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'a': '0'}",
+            "character": "'a'"
+          },
+          {
+            "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+            "prefix": "''",
+            "left_codes": "{'a': '0'}",
+            "right_codes": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'a': '0'}",
+            "character": "'a'"
+          },
+          {
+            "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+            "prefix": "''",
+            "left_codes": "{'a': '0'}",
+            "right_codes": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'a': '0'}",
+            "character": "'c'"
+          },
+          {
+            "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+            "prefix": "''",
+            "left_codes": "{'a': '0'}",
+            "right_codes": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'a': '0', 'c': '100'}",
+            "character": "'c'"
+          },
+          {
+            "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+            "prefix": "''",
+            "left_codes": "{'a': '0'}",
+            "right_codes": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'a': '0', 'c': '100'}",
+            "character": "'b'"
+          },
+          {
+            "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+            "prefix": "''",
+            "left_codes": "{'a': '0'}",
+            "right_codes": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'a': '0', 'c': '100', 'b': '101'}",
+            "character": "'b'"
+          },
+          {
+            "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+            "prefix": "''",
+            "left_codes": "{'a': '0'}",
+            "right_codes": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'a': '0', 'c': '100', 'b': '101'}",
+            "character": "'f'"
+          },
+          {
+            "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+            "prefix": "''",
+            "left_codes": "{'a': '0'}",
+            "right_codes": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'a': '0', 'c': '100', 'b': '101', 'f': '1100'}",
+            "character": "'f'"
+          },
+          {
+            "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+            "prefix": "''",
+            "left_codes": "{'a': '0'}",
+            "right_codes": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'a': '0', 'c': '100', 'b': '101', 'f': '1100'}",
+            "character": "'e'"
+          },
+          {
+            "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+            "prefix": "''",
+            "left_codes": "{'a': '0'}",
+            "right_codes": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'a': '0', 'c': '100', 'b': '101', 'f': '1100', 'e': '1101'}",
+            "character": "'e'"
+          },
+          {
+            "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+            "prefix": "''",
+            "left_codes": "{'a': '0'}",
+            "right_codes": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'a': '0', 'c': '100', 'b': '101', 'f': '1100', 'e': '1101'}",
+            "character": "'d'"
+          },
+          {
+            "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+            "prefix": "''",
+            "left_codes": "{'a': '0'}",
+            "right_codes": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'a': '0', 'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+            "character": "'d'"
+          },
+          {
+            "tree": "('a', (('c', 'b'), (('f', 'e'), 'd')))",
+            "prefix": "''",
+            "left_codes": "{'a': '0'}",
+            "right_codes": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'a': '0', 'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+            "character": "'d'"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "tree": "'a'",
+          "prefix": "'0'"
+        },
+        "result": "{'a': '0'}",
+        "final_locals": {
+          "tree": "'a'",
+          "prefix": "'0'"
+        },
+        "states": [
+          {
+            "tree": "'a'",
+            "prefix": "'0'"
+          },
+          {
+            "tree": "'a'",
+            "prefix": "'0'"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+          "prefix": "'1'"
+        },
+        "result": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+        "final_locals": {
+          "tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+          "prefix": "'1'",
+          "left_codes": "{'c': '100', 'b': '101'}",
+          "right_codes": "{'f': '1100', 'e': '1101', 'd': '111'}",
+          "result": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+          "character": "'d'"
+        },
+        "states": [
+          {
+            "tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+            "prefix": "'1'"
+          },
+          {
+            "tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+            "prefix": "'1'"
+          },
+          {
+            "tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+            "prefix": "'1'",
+            "left_codes": "{'c': '100', 'b': '101'}"
+          },
+          {
+            "tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+            "prefix": "'1'",
+            "left_codes": "{'c': '100', 'b': '101'}",
+            "right_codes": "{'f': '1100', 'e': '1101', 'd': '111'}"
+          },
+          {
+            "tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+            "prefix": "'1'",
+            "left_codes": "{'c': '100', 'b': '101'}",
+            "right_codes": "{'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{}"
+          },
+          {
+            "tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+            "prefix": "'1'",
+            "left_codes": "{'c': '100', 'b': '101'}",
+            "right_codes": "{'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{}",
+            "character": "'c'"
+          },
+          {
+            "tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+            "prefix": "'1'",
+            "left_codes": "{'c': '100', 'b': '101'}",
+            "right_codes": "{'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'c': '100'}",
+            "character": "'c'"
+          },
+          {
+            "tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+            "prefix": "'1'",
+            "left_codes": "{'c': '100', 'b': '101'}",
+            "right_codes": "{'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'c': '100'}",
+            "character": "'b'"
+          },
+          {
+            "tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+            "prefix": "'1'",
+            "left_codes": "{'c': '100', 'b': '101'}",
+            "right_codes": "{'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'c': '100', 'b': '101'}",
+            "character": "'b'"
+          },
+          {
+            "tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+            "prefix": "'1'",
+            "left_codes": "{'c': '100', 'b': '101'}",
+            "right_codes": "{'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'c': '100', 'b': '101'}",
+            "character": "'b'"
+          },
+          {
+            "tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+            "prefix": "'1'",
+            "left_codes": "{'c': '100', 'b': '101'}",
+            "right_codes": "{'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'c': '100', 'b': '101'}",
+            "character": "'f'"
+          },
+          {
+            "tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+            "prefix": "'1'",
+            "left_codes": "{'c': '100', 'b': '101'}",
+            "right_codes": "{'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'c': '100', 'b': '101', 'f': '1100'}",
+            "character": "'f'"
+          },
+          {
+            "tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+            "prefix": "'1'",
+            "left_codes": "{'c': '100', 'b': '101'}",
+            "right_codes": "{'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'c': '100', 'b': '101', 'f': '1100'}",
+            "character": "'e'"
+          },
+          {
+            "tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+            "prefix": "'1'",
+            "left_codes": "{'c': '100', 'b': '101'}",
+            "right_codes": "{'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101'}",
+            "character": "'e'"
+          },
+          {
+            "tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+            "prefix": "'1'",
+            "left_codes": "{'c': '100', 'b': '101'}",
+            "right_codes": "{'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101'}",
+            "character": "'d'"
+          },
+          {
+            "tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+            "prefix": "'1'",
+            "left_codes": "{'c': '100', 'b': '101'}",
+            "right_codes": "{'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+            "character": "'d'"
+          },
+          {
+            "tree": "(('c', 'b'), (('f', 'e'), 'd'))",
+            "prefix": "'1'",
+            "left_codes": "{'c': '100', 'b': '101'}",
+            "right_codes": "{'f': '1100', 'e': '1101', 'd': '111'}",
+            "result": "{'c': '100', 'b': '101', 'f': '1100', 'e': '1101', 'd': '111'}",
+            "character": "'d'"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "tree": "('c', 'b')",
+          "prefix": "'10'"
+        },
+        "result": "{'c': '100', 'b': '101'}",
+        "final_locals": {
+          "tree": "('c', 'b')",
+          "prefix": "'10'",
+          "left_codes": "{'c': '100'}",
+          "right_codes": "{'b': '101'}",
+          "result": "{'c': '100', 'b': '101'}",
+          "character": "'b'"
+        },
+        "states": [
+          {
+            "tree": "('c', 'b')",
+            "prefix": "'10'"
+          },
+          {
+            "tree": "('c', 'b')",
+            "prefix": "'10'"
+          },
+          {
+            "tree": "('c', 'b')",
+            "prefix": "'10'",
+            "left_codes": "{'c': '100'}"
+          },
+          {
+            "tree": "('c', 'b')",
+            "prefix": "'10'",
+            "left_codes": "{'c': '100'}",
+            "right_codes": "{'b': '101'}"
+          },
+          {
+            "tree": "('c', 'b')",
+            "prefix": "'10'",
+            "left_codes": "{'c': '100'}",
+            "right_codes": "{'b': '101'}",
+            "result": "{}"
+          },
+          {
+            "tree": "('c', 'b')",
+            "prefix": "'10'",
+            "left_codes": "{'c': '100'}",
+            "right_codes": "{'b': '101'}",
+            "result": "{}",
+            "character": "'c'"
+          },
+          {
+            "tree": "('c', 'b')",
+            "prefix": "'10'",
+            "left_codes": "{'c': '100'}",
+            "right_codes": "{'b': '101'}",
+            "result": "{'c': '100'}",
+            "character": "'c'"
+          },
+          {
+            "tree": "('c', 'b')",
+            "prefix": "'10'",
+            "left_codes": "{'c': '100'}",
+            "right_codes": "{'b': '101'}",
+            "result": "{'c': '100'}",
+            "character": "'c'"
+          },
+          {
+            "tree": "('c', 'b')",
+            "prefix": "'10'",
+            "left_codes": "{'c': '100'}",
+            "right_codes": "{'b': '101'}",
+            "result": "{'c': '100'}",
+            "character": "'b'"
+          },
+          {
+            "tree": "('c', 'b')",
+            "prefix": "'10'",
+            "left_codes": "{'c': '100'}",
+            "right_codes": "{'b': '101'}",
+            "result": "{'c': '100', 'b': '101'}",
+            "character": "'b'"
+          },
+          {
+            "tree": "('c', 'b')",
+            "prefix": "'10'",
+            "left_codes": "{'c': '100'}",
+            "right_codes": "{'b': '101'}",
+            "result": "{'c': '100', 'b': '101'}",
+            "character": "'b'"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "tree": "'c'",
+          "prefix": "'100'"
+        },
+        "result": "{'c': '100'}",
+        "final_locals": {
+          "tree": "'c'",
+          "prefix": "'100'"
+        },
+        "states": [
+          {
+            "tree": "'c'",
+            "prefix": "'100'"
+          },
+          {
+            "tree": "'c'",
+            "prefix": "'100'"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "tree": "'b'",
+          "prefix": "'101'"
+        },
+        "result": "{'b': '101'}",
+        "final_locals": {
+          "tree": "'b'",
+          "prefix": "'101'"
+        },
+        "states": [
+          {
+            "tree": "'b'",
+            "prefix": "'101'"
+          },
+          {
+            "tree": "'b'",
+            "prefix": "'101'"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "tree": "(('f', 'e'), 'd')",
+          "prefix": "'11'"
+        },
+        "result": "{'f': '1100', 'e': '1101', 'd': '111'}",
+        "final_locals": {
+          "tree": "(('f', 'e'), 'd')",
+          "prefix": "'11'",
+          "left_codes": "{'f': '1100', 'e': '1101'}",
+          "right_codes": "{'d': '111'}",
+          "result": "{'f': '1100', 'e': '1101', 'd': '111'}",
+          "character": "'d'"
+        },
+        "states": [
+          {
+            "tree": "(('f', 'e'), 'd')",
+            "prefix": "'11'"
+          },
+          {
+            "tree": "(('f', 'e'), 'd')",
+            "prefix": "'11'"
+          },
+          {
+            "tree": "(('f', 'e'), 'd')",
+            "prefix": "'11'",
+            "left_codes": "{'f': '1100', 'e': '1101'}"
+          },
+          {
+            "tree": "(('f', 'e'), 'd')",
+            "prefix": "'11'",
+            "left_codes": "{'f': '1100', 'e': '1101'}",
+            "right_codes": "{'d': '111'}"
+          },
+          {
+            "tree": "(('f', 'e'), 'd')",
+            "prefix": "'11'",
+            "left_codes": "{'f': '1100', 'e': '1101'}",
+            "right_codes": "{'d': '111'}",
+            "result": "{}"
+          },
+          {
+            "tree": "(('f', 'e'), 'd')",
+            "prefix": "'11'",
+            "left_codes": "{'f': '1100', 'e': '1101'}",
+            "right_codes": "{'d': '111'}",
+            "result": "{}",
+            "character": "'f'"
+          },
+          {
+            "tree": "(('f', 'e'), 'd')",
+            "prefix": "'11'",
+            "left_codes": "{'f': '1100', 'e': '1101'}",
+            "right_codes": "{'d': '111'}",
+            "result": "{'f': '1100'}",
+            "character": "'f'"
+          },
+          {
+            "tree": "(('f', 'e'), 'd')",
+            "prefix": "'11'",
+            "left_codes": "{'f': '1100', 'e': '1101'}",
+            "right_codes": "{'d': '111'}",
+            "result": "{'f': '1100'}",
+            "character": "'e'"
+          },
+          {
+            "tree": "(('f', 'e'), 'd')",
+            "prefix": "'11'",
+            "left_codes": "{'f': '1100', 'e': '1101'}",
+            "right_codes": "{'d': '111'}",
+            "result": "{'f': '1100', 'e': '1101'}",
+            "character": "'e'"
+          },
+          {
+            "tree": "(('f', 'e'), 'd')",
+            "prefix": "'11'",
+            "left_codes": "{'f': '1100', 'e': '1101'}",
+            "right_codes": "{'d': '111'}",
+            "result": "{'f': '1100', 'e': '1101'}",
+            "character": "'e'"
+          },
+          {
+            "tree": "(('f', 'e'), 'd')",
+            "prefix": "'11'",
+            "left_codes": "{'f': '1100', 'e': '1101'}",
+            "right_codes": "{'d': '111'}",
+            "result": "{'f': '1100', 'e': '1101'}",
+            "character": "'d'"
+          },
+          {
+            "tree": "(('f', 'e'), 'd')",
+            "prefix": "'11'",
+            "left_codes": "{'f': '1100', 'e': '1101'}",
+            "right_codes": "{'d': '111'}",
+            "result": "{'f': '1100', 'e': '1101', 'd': '111'}",
+            "character": "'d'"
+          },
+          {
+            "tree": "(('f', 'e'), 'd')",
+            "prefix": "'11'",
+            "left_codes": "{'f': '1100', 'e': '1101'}",
+            "right_codes": "{'d': '111'}",
+            "result": "{'f': '1100', 'e': '1101', 'd': '111'}",
+            "character": "'d'"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "tree": "('f', 'e')",
+          "prefix": "'110'"
+        },
+        "result": "{'f': '1100', 'e': '1101'}",
+        "final_locals": {
+          "tree": "('f', 'e')",
+          "prefix": "'110'",
+          "left_codes": "{'f': '1100'}",
+          "right_codes": "{'e': '1101'}",
+          "result": "{'f': '1100', 'e': '1101'}",
+          "character": "'e'"
+        },
+        "states": [
+          {
+            "tree": "('f', 'e')",
+            "prefix": "'110'"
+          },
+          {
+            "tree": "('f', 'e')",
+            "prefix": "'110'"
+          },
+          {
+            "tree": "('f', 'e')",
+            "prefix": "'110'",
+            "left_codes": "{'f': '1100'}"
+          },
+          {
+            "tree": "('f', 'e')",
+            "prefix": "'110'",
+            "left_codes": "{'f': '1100'}",
+            "right_codes": "{'e': '1101'}"
+          },
+          {
+            "tree": "('f', 'e')",
+            "prefix": "'110'",
+            "left_codes": "{'f': '1100'}",
+            "right_codes": "{'e': '1101'}",
+            "result": "{}"
+          },
+          {
+            "tree": "('f', 'e')",
+            "prefix": "'110'",
+            "left_codes": "{'f': '1100'}",
+            "right_codes": "{'e': '1101'}",
+            "result": "{}",
+            "character": "'f'"
+          },
+          {
+            "tree": "('f', 'e')",
+            "prefix": "'110'",
+            "left_codes": "{'f': '1100'}",
+            "right_codes": "{'e': '1101'}",
+            "result": "{'f': '1100'}",
+            "character": "'f'"
+          },
+          {
+            "tree": "('f', 'e')",
+            "prefix": "'110'",
+            "left_codes": "{'f': '1100'}",
+            "right_codes": "{'e': '1101'}",
+            "result": "{'f': '1100'}",
+            "character": "'f'"
+          },
+          {
+            "tree": "('f', 'e')",
+            "prefix": "'110'",
+            "left_codes": "{'f': '1100'}",
+            "right_codes": "{'e': '1101'}",
+            "result": "{'f': '1100'}",
+            "character": "'e'"
+          },
+          {
+            "tree": "('f', 'e')",
+            "prefix": "'110'",
+            "left_codes": "{'f': '1100'}",
+            "right_codes": "{'e': '1101'}",
+            "result": "{'f': '1100', 'e': '1101'}",
+            "character": "'e'"
+          },
+          {
+            "tree": "('f', 'e')",
+            "prefix": "'110'",
+            "left_codes": "{'f': '1100'}",
+            "right_codes": "{'e': '1101'}",
+            "result": "{'f': '1100', 'e': '1101'}",
+            "character": "'e'"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "tree": "'f'",
+          "prefix": "'1100'"
+        },
+        "result": "{'f': '1100'}",
+        "final_locals": {
+          "tree": "'f'",
+          "prefix": "'1100'"
+        },
+        "states": [
+          {
+            "tree": "'f'",
+            "prefix": "'1100'"
+          },
+          {
+            "tree": "'f'",
+            "prefix": "'1100'"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "tree": "'e'",
+          "prefix": "'1101'"
+        },
+        "result": "{'e': '1101'}",
+        "final_locals": {
+          "tree": "'e'",
+          "prefix": "'1101'"
+        },
+        "states": [
+          {
+            "tree": "'e'",
+            "prefix": "'1101'"
+          },
+          {
+            "tree": "'e'",
+            "prefix": "'1101'"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "tree": "'d'",
+          "prefix": "'111'"
+        },
+        "result": "{'d': '111'}",
+        "final_locals": {
+          "tree": "'d'",
+          "prefix": "'111'"
+        },
+        "states": [
+          {
+            "tree": "'d'",
+            "prefix": "'111'"
+          },
+          {
+            "tree": "'d'",
+            "prefix": "'111'"
+          }
+        ]
+      }
+    ]
+  },
+  "trace5": {
+    "text": "a! a?a",
+    "tree": "('a', ('?', (' ', '!')))",
+    "codes": "{'a': '0', '?': '10', ' ': '110', '!': '111'}",
+    "payload": "01111100100",
+    "encode_steps": [
+      {
+        "text": "'a! a?a'",
+        "codes": "{'a': '0', '?': '10', ' ': '110', '!': '111'}",
+        "encoded": "'0'",
+        "character": "'a'"
+      },
+      {
+        "text": "'a! a?a'",
+        "codes": "{'a': '0', '?': '10', ' ': '110', '!': '111'}",
+        "encoded": "'0111'",
+        "character": "'!'"
+      },
+      {
+        "text": "'a! a?a'",
+        "codes": "{'a': '0', '?': '10', ' ': '110', '!': '111'}",
+        "encoded": "'0111110'",
+        "character": "' '"
+      },
+      {
+        "text": "'a! a?a'",
+        "codes": "{'a': '0', '?': '10', ' ': '110', '!': '111'}",
+        "encoded": "'01111100'",
+        "character": "'a'"
+      },
+      {
+        "text": "'a! a?a'",
+        "codes": "{'a': '0', '?': '10', ' ': '110', '!': '111'}",
+        "encoded": "'0111110010'",
+        "character": "'?'"
+      },
+      {
+        "text": "'a! a?a'",
+        "codes": "{'a': '0', '?': '10', ' ': '110', '!': '111'}",
+        "encoded": "'01111100100'",
+        "character": "'a'"
+      }
+    ],
+    "decode_steps": [
+      {
+        "bit": "'0'",
+        "current": "'a'",
+        "decoded": "'a'",
+        "reset": true
+      },
+      {
+        "bit": "'1'",
+        "current": "('?', (' ', '!'))",
+        "decoded": "'a'",
+        "reset": false
+      },
+      {
+        "bit": "'1'",
+        "current": "(' ', '!')",
+        "decoded": "'a'",
+        "reset": false
+      },
+      {
+        "bit": "'1'",
+        "current": "'!'",
+        "decoded": "'a!'",
+        "reset": true
+      },
+      {
+        "bit": "'1'",
+        "current": "('?', (' ', '!'))",
+        "decoded": "'a!'",
+        "reset": false
+      },
+      {
+        "bit": "'1'",
+        "current": "(' ', '!')",
+        "decoded": "'a!'",
+        "reset": false
+      },
+      {
+        "bit": "'0'",
+        "current": "' '",
+        "decoded": "'a! '",
+        "reset": true
+      },
+      {
+        "bit": "'0'",
+        "current": "'a'",
+        "decoded": "'a! a'",
+        "reset": true
+      },
+      {
+        "bit": "'1'",
+        "current": "('?', (' ', '!'))",
+        "decoded": "'a! a'",
+        "reset": false
+      },
+      {
+        "bit": "'0'",
+        "current": "'?'",
+        "decoded": "'a! a?'",
+        "reset": true
+      },
+      {
+        "bit": "'0'",
+        "current": "'a'",
+        "decoded": "'a! a?a'",
+        "reset": true
+      }
+    ]
+  },
+  "trace6": {
+    "tree": "('a', ('?', (' ', '!')))",
+    "header": "01110000101011111101010000010100001",
+    "write_calls": [
+      {
+        "arguments": {
+          "tree": "('a', ('?', (' ', '!')))"
+        },
+        "result": "'01110000101011111101010000010100001'",
+        "final_locals": {
+          "tree": "('a', ('?', (' ', '!')))",
+          "result": "'01110000101011111101010000010100001'",
+          "left": "'a'",
+          "right": "('?', (' ', '!'))"
+        },
+        "states": [
+          {
+            "tree": "('a', ('?', (' ', '!')))"
+          },
+          {
+            "tree": "('a', ('?', (' ', '!')))"
+          },
+          {
+            "tree": "('a', ('?', (' ', '!')))",
+            "left": "'a'",
+            "right": "('?', (' ', '!'))"
+          },
+          {
+            "tree": "('a', ('?', (' ', '!')))",
+            "result": "'01110000101011111101010000010100001'",
+            "left": "'a'",
+            "right": "('?', (' ', '!'))"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "tree": "'a'"
+        },
+        "result": "'11100001'",
+        "final_locals": {
+          "tree": "'a'",
+          "ascii_code": "97",
+          "binary_digits": "'1100001'",
+          "result": "'11100001'"
+        },
+        "states": [
+          {
+            "tree": "'a'"
+          },
+          {
+            "tree": "'a'"
+          },
+          {
+            "tree": "'a'",
+            "ascii_code": "97"
+          },
+          {
+            "tree": "'a'",
+            "ascii_code": "97",
+            "binary_digits": "'1100001'"
+          },
+          {
+            "tree": "'a'",
+            "ascii_code": "97",
+            "binary_digits": "'1100001'"
+          },
+          {
+            "tree": "'a'",
+            "ascii_code": "97",
+            "binary_digits": "'1100001'",
+            "result": "'11100001'"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "tree": "('?', (' ', '!'))"
+        },
+        "result": "'01011111101010000010100001'",
+        "final_locals": {
+          "tree": "('?', (' ', '!'))",
+          "result": "'01011111101010000010100001'",
+          "left": "'?'",
+          "right": "(' ', '!')"
+        },
+        "states": [
+          {
+            "tree": "('?', (' ', '!'))"
+          },
+          {
+            "tree": "('?', (' ', '!'))"
+          },
+          {
+            "tree": "('?', (' ', '!'))",
+            "left": "'?'",
+            "right": "(' ', '!')"
+          },
+          {
+            "tree": "('?', (' ', '!'))",
+            "result": "'01011111101010000010100001'",
+            "left": "'?'",
+            "right": "(' ', '!')"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "tree": "'?'"
+        },
+        "result": "'10111111'",
+        "final_locals": {
+          "tree": "'?'",
+          "ascii_code": "63",
+          "binary_digits": "'0111111'",
+          "result": "'10111111'"
+        },
+        "states": [
+          {
+            "tree": "'?'"
+          },
+          {
+            "tree": "'?'"
+          },
+          {
+            "tree": "'?'",
+            "ascii_code": "63"
+          },
+          {
+            "tree": "'?'",
+            "ascii_code": "63",
+            "binary_digits": "'111111'"
+          },
+          {
+            "tree": "'?'",
+            "ascii_code": "63",
+            "binary_digits": "'111111'"
+          },
+          {
+            "tree": "'?'",
+            "ascii_code": "63",
+            "binary_digits": "'0111111'"
+          },
+          {
+            "tree": "'?'",
+            "ascii_code": "63",
+            "binary_digits": "'0111111'"
+          },
+          {
+            "tree": "'?'",
+            "ascii_code": "63",
+            "binary_digits": "'0111111'",
+            "result": "'10111111'"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "tree": "(' ', '!')"
+        },
+        "result": "'01010000010100001'",
+        "final_locals": {
+          "tree": "(' ', '!')",
+          "result": "'01010000010100001'",
+          "left": "' '",
+          "right": "'!'"
+        },
+        "states": [
+          {
+            "tree": "(' ', '!')"
+          },
+          {
+            "tree": "(' ', '!')"
+          },
+          {
+            "tree": "(' ', '!')",
+            "left": "' '",
+            "right": "'!'"
+          },
+          {
+            "tree": "(' ', '!')",
+            "result": "'01010000010100001'",
+            "left": "' '",
+            "right": "'!'"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "tree": "' '"
+        },
+        "result": "'10100000'",
+        "final_locals": {
+          "tree": "' '",
+          "ascii_code": "32",
+          "binary_digits": "'0100000'",
+          "result": "'10100000'"
+        },
+        "states": [
+          {
+            "tree": "' '"
+          },
+          {
+            "tree": "' '"
+          },
+          {
+            "tree": "' '",
+            "ascii_code": "32"
+          },
+          {
+            "tree": "' '",
+            "ascii_code": "32",
+            "binary_digits": "'100000'"
+          },
+          {
+            "tree": "' '",
+            "ascii_code": "32",
+            "binary_digits": "'100000'"
+          },
+          {
+            "tree": "' '",
+            "ascii_code": "32",
+            "binary_digits": "'0100000'"
+          },
+          {
+            "tree": "' '",
+            "ascii_code": "32",
+            "binary_digits": "'0100000'"
+          },
+          {
+            "tree": "' '",
+            "ascii_code": "32",
+            "binary_digits": "'0100000'",
+            "result": "'10100000'"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "tree": "'!'"
+        },
+        "result": "'10100001'",
+        "final_locals": {
+          "tree": "'!'",
+          "ascii_code": "33",
+          "binary_digits": "'0100001'",
+          "result": "'10100001'"
+        },
+        "states": [
+          {
+            "tree": "'!'"
+          },
+          {
+            "tree": "'!'"
+          },
+          {
+            "tree": "'!'",
+            "ascii_code": "33"
+          },
+          {
+            "tree": "'!'",
+            "ascii_code": "33",
+            "binary_digits": "'100001'"
+          },
+          {
+            "tree": "'!'",
+            "ascii_code": "33",
+            "binary_digits": "'100001'"
+          },
+          {
+            "tree": "'!'",
+            "ascii_code": "33",
+            "binary_digits": "'0100001'"
+          },
+          {
+            "tree": "'!'",
+            "ascii_code": "33",
+            "binary_digits": "'0100001'"
+          },
+          {
+            "tree": "'!'",
+            "ascii_code": "33",
+            "binary_digits": "'0100001'",
+            "result": "'10100001'"
+          }
+        ]
+      }
+    ],
+    "read_calls": [
+      {
+        "arguments": {
+          "bits": "'01110000101011111101010000010100001'",
+          "i": "0"
+        },
+        "result": "(('a', ('?', (' ', '!'))), 35)",
+        "final_locals": {
+          "bits": "'01110000101011111101010000010100001'",
+          "i": "0",
+          "next_index": "35",
+          "left": "'a'",
+          "right_start": "9",
+          "right": "('?', (' ', '!'))"
+        },
+        "states": [
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "0"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "0"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "0",
+            "left": "'a'",
+            "right_start": "9"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "0",
+            "next_index": "35",
+            "left": "'a'",
+            "right_start": "9",
+            "right": "('?', (' ', '!'))"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "bits": "'01110000101011111101010000010100001'",
+          "i": "1"
+        },
+        "result": "('a', 9)",
+        "final_locals": {
+          "bits": "'01110000101011111101010000010100001'",
+          "i": "1",
+          "next_index": "9",
+          "ascii_bits": "'1100001'",
+          "ascii_code": "97",
+          "character": "'a'"
+        },
+        "states": [
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "1"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "1"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "1",
+            "next_index": "9"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "1",
+            "next_index": "9",
+            "ascii_bits": "'1100001'"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "1",
+            "next_index": "9",
+            "ascii_bits": "'1100001'",
+            "ascii_code": "97"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "1",
+            "next_index": "9",
+            "ascii_bits": "'1100001'",
+            "ascii_code": "97",
+            "character": "'a'"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "bits": "'01110000101011111101010000010100001'",
+          "i": "9"
+        },
+        "result": "(('?', (' ', '!')), 35)",
+        "final_locals": {
+          "bits": "'01110000101011111101010000010100001'",
+          "i": "9",
+          "next_index": "35",
+          "left": "'?'",
+          "right_start": "18",
+          "right": "(' ', '!')"
+        },
+        "states": [
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "9"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "9"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "9",
+            "left": "'?'",
+            "right_start": "18"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "9",
+            "next_index": "35",
+            "left": "'?'",
+            "right_start": "18",
+            "right": "(' ', '!')"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "bits": "'01110000101011111101010000010100001'",
+          "i": "10"
+        },
+        "result": "('?', 18)",
+        "final_locals": {
+          "bits": "'01110000101011111101010000010100001'",
+          "i": "10",
+          "next_index": "18",
+          "ascii_bits": "'0111111'",
+          "ascii_code": "63",
+          "character": "'?'"
+        },
+        "states": [
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "10"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "10"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "10",
+            "next_index": "18"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "10",
+            "next_index": "18",
+            "ascii_bits": "'0111111'"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "10",
+            "next_index": "18",
+            "ascii_bits": "'0111111'",
+            "ascii_code": "63"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "10",
+            "next_index": "18",
+            "ascii_bits": "'0111111'",
+            "ascii_code": "63",
+            "character": "'?'"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "bits": "'01110000101011111101010000010100001'",
+          "i": "18"
+        },
+        "result": "((' ', '!'), 35)",
+        "final_locals": {
+          "bits": "'01110000101011111101010000010100001'",
+          "i": "18",
+          "next_index": "35",
+          "left": "' '",
+          "right_start": "27",
+          "right": "'!'"
+        },
+        "states": [
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "18"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "18"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "18",
+            "left": "' '",
+            "right_start": "27"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "18",
+            "next_index": "35",
+            "left": "' '",
+            "right_start": "27",
+            "right": "'!'"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "bits": "'01110000101011111101010000010100001'",
+          "i": "19"
+        },
+        "result": "(' ', 27)",
+        "final_locals": {
+          "bits": "'01110000101011111101010000010100001'",
+          "i": "19",
+          "next_index": "27",
+          "ascii_bits": "'0100000'",
+          "ascii_code": "32",
+          "character": "' '"
+        },
+        "states": [
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "19"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "19"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "19",
+            "next_index": "27"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "19",
+            "next_index": "27",
+            "ascii_bits": "'0100000'"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "19",
+            "next_index": "27",
+            "ascii_bits": "'0100000'",
+            "ascii_code": "32"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "19",
+            "next_index": "27",
+            "ascii_bits": "'0100000'",
+            "ascii_code": "32",
+            "character": "' '"
+          }
+        ]
+      },
+      {
+        "arguments": {
+          "bits": "'01110000101011111101010000010100001'",
+          "i": "27"
+        },
+        "result": "('!', 35)",
+        "final_locals": {
+          "bits": "'01110000101011111101010000010100001'",
+          "i": "27",
+          "next_index": "35",
+          "ascii_bits": "'0100001'",
+          "ascii_code": "33",
+          "character": "'!'"
+        },
+        "states": [
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "27"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "27"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "27",
+            "next_index": "35"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "27",
+            "next_index": "35",
+            "ascii_bits": "'0100001'"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "27",
+            "next_index": "35",
+            "ascii_bits": "'0100001'",
+            "ascii_code": "33"
+          },
+          {
+            "bits": "'01110000101011111101010000010100001'",
+            "i": "27",
+            "next_index": "35",
+            "ascii_bits": "'0100001'",
+            "ascii_code": "33",
+            "character": "'!'"
+          }
+        ]
+      }
+    ]
+  },
+  "trace7": {
+    "text": "a! a?a",
+    "packed": "0111000010101111110101000001010000101111100100",
+    "compress": {
+      "text": "'a! a?a'",
+      "counts": "{'a': 3, '!': 1, ' ': 1, '?': 1}",
+      "tree": "('a', ('?', (' ', '!')))",
+      "codes": "{'a': '0', '?': '10', ' ': '110', '!': '111'}",
+      "header": "'01110000101011111101010000010100001'",
+      "payload": "'01111100100'"
+    },
+    "decompress": {
+      "bits": "'0111000010101111110101000001010000101111100100'",
+      "tree": "('a', ('?', (' ', '!')))",
+      "payload_start": "35",
+      "payload": "'01111100100'"
+    },
+    "comparisons": [
+      {
+        "copies": 1,
+        "characters": 6,
+        "header": 35,
+        "payload": 11,
+        "total": 46,
+        "ascii7": 42,
+        "fixed": 12
+      },
+      {
+        "copies": 10,
+        "characters": 60,
+        "header": 35,
+        "payload": 110,
+        "total": 145,
+        "ascii7": 420,
+        "fixed": 120
+      },
+      {
+        "copies": 100,
+        "characters": 600,
+        "header": 35,
+        "payload": 1100,
+        "total": 1135,
+        "ascii7": 4200,
+        "fixed": 1200
+      }
+    ]
+  }
+}

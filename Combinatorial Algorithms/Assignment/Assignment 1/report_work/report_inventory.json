@@ -1,0 +1,34 @@
+{
+  "package_functions": [
+    "frequencies(text)",
+    "leaves(tree)",
+    "depths(tree)",
+    "_leaf_depths(tree, depth)",
+    "follow(tree, bits)",
+    "build(freq)",
+    "collect_codes(tree, prefix)",
+    "codewords(tree)",
+    "cost(freq, codes)",
+    "budget(freq)",
+    "prefixfree(codes)",
+    "tree2bits(tree)",
+    "bit2tree(bits, i=0)",
+    "encode(text, codes)",
+    "decode(bits, tree)",
+    "compress(text)",
+    "decompress(bits)"
+  ],
+  "test_functions": [
+    "merge_weights(tree, freq)",
+    "driver_output(script, argument)",
+    "test_frequencies(self)",
+    "test_tree_and_code_examples(self)",
+    "test_header_example(self)",
+    "test_abracadabra(self)",
+    "test_phrase_drivers(self)",
+    "test_properties(self)"
+  ],
+  "trace_groups": 7,
+  "source_commit": "054fae2c7283ef7967f19293026eabc0f2e1bfd7",
+  "word_count": 8721
+}

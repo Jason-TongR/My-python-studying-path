@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-03",
+  "python": "3.14.4",
+  "command": "python3 -B tests.py -v",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "test_abracadabra (__main__.HuffmanTests.test_abracadabra) ... ok\ntest_frequencies (__main__.HuffmanTests.test_frequencies) ... ok\ntest_header_example (__main__.HuffmanTests.test_header_example) ... ok\ntest_phrase_drivers (__main__.HuffmanTests.test_phrase_drivers) ... ok\ntest_properties (__main__.HuffmanTests.test_properties) ... ok\ntest_tree_and_code_examples (__main__.HuffmanTests.test_tree_and_code_examples) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 1.836s\n\nOK\n",
+  "test_methods": 6,
+  "property_samples": 353
+}

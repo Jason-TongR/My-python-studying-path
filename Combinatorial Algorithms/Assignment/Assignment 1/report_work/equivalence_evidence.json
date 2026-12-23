@@ -1,0 +1,23 @@
+{
+  "baseline": "c3b52a1",
+  "current_base_commit": "054fae2c7283ef7967f19293026eabc0f2e1bfd7",
+  "frequency_maps": 1089,
+  "reverse_insertion_also_checked": true,
+  "text_cases": 457,
+  "header_cases": 255,
+  "prefix_tables": 399,
+  "package_functions": 17,
+  "python_3_10_syntax": "passed",
+  "layering_and_imports": "passed",
+  "argument_preservation_and_no_printing": "passed",
+  "result": "passed",
+  "source_sha256": {
+    "huffman/frequencies.py": "ace58f9a8e5aba810dcd59426df1931d8bbf9afde3db7495656c323b6bfcefae",
+    "huffman/header.py": "3b8cda5ee042265e200721bb9ad3244fd2185e9d94b0cee017bdb024f4a9abf5",
+    "huffman/trees.py": "34d3371460f1749929890bae83462adcf80b8a31bdc6dc3b5564ae74d8919dce",
+    "huffman/__init__.py": "392339da6f04460708937cdcbca97e2347f916f63747ef87cea7dfeb4f8d8e15",
+    "huffman/codec.py": "6cdb017a12f7b770059fe138550091b6f338960257b8ba712f7726adc082085e",
+    "huffman/codes.py": "18ee65bc925198f92733eaad2e7cde88c0c6ca218e91eb7e29a1da17dae4b56f",
+    "huffman/builder.py": "177afadef4e750fd58cbf0189bf83fcc7c26fdf28212d9000d3ff8a815358d13"
+  }
+}
